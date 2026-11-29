@@ -8,3 +8,4 @@ resources:
   - services
   - infra
   - downloads
+  - system
