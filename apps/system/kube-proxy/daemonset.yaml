@@ -95,8 +95,10 @@ spec:
             - --cluster-cidr=10.42.0.0/16
             - --masquerade-all=true
             - --bind-address=0.0.0.0
-            - --healthz-bind-address=0.0.0.0:10256
-            - --metrics-bind-address=0.0.0.0:10249
+            - --healthz-bind-address=0.0.0.0
+            - --healthz-port=10256
+            - --metrics-bind-address=0.0.0.0
+            - --metrics-port=10249
             - --iptables-sync-period=30s
             - --config-sync-period=15m
             - --conntrack-max-per-core=32768
@@ -118,25 +120,19 @@ spec:
               cpu: 500m
               memory: 256Mi
           livenessProbe:
-            exec:
-              command:
-                - wget
-                - -q
-                - -O
-                - /dev/null
-                - http://127.0.0.1:20256/healthz
+            httpGet:
+              path: /healthz
+              port: 10256
+              host: 127.0.0.1
             initialDelaySeconds: 10
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 3
           readinessProbe:
-            exec:
-              command:
-                - wget
-                - -q
-                - -O
-                - /dev/null
-                - http://127.0.0.1:20256/healthz
+            httpGet:
+              path: /healthz
+              port: 10256
+              host: 127.0.0.1
             initialDelaySeconds: 5
             periodSeconds: 5
             timeoutSeconds: 3
