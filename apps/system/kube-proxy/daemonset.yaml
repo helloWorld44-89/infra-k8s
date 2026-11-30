@@ -16,8 +16,8 @@ metadata:
   name: system:kube-proxy
 rules:
   - apiGroups: [""]
-    resources: ["nodes", "nodes/proxy", "services", "endpoints", "pods"]
-    verbs: ["get", "list", "watch"]
+    resources: ["nodes", "nodes/proxy", "services", "endpoints", "pods", "endpointslices", "events"]
+    verbs: ["get", "list", "watch", "create", "patch"]
   - apiGroups: [""]
     resources: ["nodes/status"]
     verbs: ["patch"]
@@ -87,9 +87,9 @@ spec:
             - --masquerade-all=true
             - --bind-address=0.0.0.0
             - --healthz-bind-address=0.0.0.0
-            - --healthz-port=10256
+            - --healthz-port=10257
             - --metrics-bind-address=0.0.0.0
-            - --metrics-port=10249
+            - --metrics-port=10250
             - --iptables-sync-period=30s
             - --config-sync-period=15m
             - --conntrack-max-per-core=32768
@@ -117,7 +117,7 @@ spec:
                 - -q
                 - -O
                 - /dev/null
-                - http://127.0.0.1:10256/healthz
+                - http://127.0.0.1:10257/healthz
             initialDelaySeconds: 10
             periodSeconds: 10
             timeoutSeconds: 5
@@ -129,7 +129,7 @@ spec:
                 - -q
                 - -O
                 - /dev/null
-                - http://127.0.0.1:10256/healthz
+                - http://127.0.0.1:10257/healthz
             initialDelaySeconds: 5
             periodSeconds: 5
             timeoutSeconds: 3
