@@ -91,12 +91,12 @@ spec:
           image: registry.k8s.io/kube-proxy:v1.35.4
           command:
             - /usr/local/bin/kube-proxy
+          args:
             - --proxy-mode=iptables
             - --cluster-cidr=10.42.0.0/16
             - --masquerade-all=true
-            - --bind-address=0.0.0.0
-            - --healthz-bind-address=
-            - --metrics-bind-address=
+            - --healthz-port=20256
+            - --metrics-port=20249
             - --iptables-sync-period=30s
             - --config-sync-period=15m
             - --conntrack-max-per-core=32768
@@ -118,19 +118,19 @@ spec:
               cpu: 500m
               memory: 256Mi
           livenessProbe:
-            exec:
-              command:
-                - pgrep
-                - kube-proxy
+            httpGet:
+              path: /healthz
+              port: 20256
+              scheme: HTTP
             initialDelaySeconds: 10
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 3
           readinessProbe:
-            exec:
-              command:
-                - pgrep
-                - kube-proxy
+            httpGet:
+              path: /healthz
+              port: 20256
+              scheme: HTTP
             initialDelaySeconds: 5
             periodSeconds: 5
             timeoutSeconds: 3
