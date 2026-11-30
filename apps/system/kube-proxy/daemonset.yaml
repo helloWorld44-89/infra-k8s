@@ -96,7 +96,6 @@ spec:
             - --conntrack-min=131072
             - --conntrack-tcp-timeout-close-wait=1h
             - --conntrack-tcp-timeout-established=24h
-            - --feature-gates=EndpointSlice=true
           env:
             - name: KUBERNETES_SERVICE_HOST
               value: "10.43.0.1"
