@@ -25,16 +25,16 @@ spec:
     controllers:
       kube-proxy:
         type: daemonset
-        podSecurityContext:
-          runAsUser: 0
-          runAsGroup: 0
-          privileged: true
         containers:
           kube-proxy:
             image:
               repository: registry.k8s.io/kube-proxy
               tag: v1.32.3
               pullPolicy: IfNotPresent
+            securityContext:
+              runAsUser: 0
+              runAsGroup: 0
+              privileged: true
             args:
               - "--proxy-mode=iptables"
               - "--cluster-cidr=10.42.0.0/16"
