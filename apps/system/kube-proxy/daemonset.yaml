@@ -95,15 +95,18 @@ spec:
             - --proxy-mode=iptables
             - --cluster-cidr=10.42.0.0/16
             - --masquerade-all=true
-            - --healthz-port=20256
-            - --metrics-port=20249
+            - --healthz-bind-address=0.0.0.0:20256
+            - --metrics-bind-address=0.0.0.0:20249
             - --iptables-sync-period=30s
             - --config-sync-period=15m
             - --conntrack-max-per-core=32768
             - --conntrack-min=131072
             - --conntrack-tcp-timeout-close-wait=1h
             - --conntrack-tcp-timeout-established=24h
+            - --kubeconfig=/dev/null
           env:
+            - name: KUBECONFIG
+              value: "/dev/null"
             - name: KUBERNETES_SERVICE_HOST
               value: "10.43.0.1"
             - name: KUBERNETES_SERVICE_PORT
