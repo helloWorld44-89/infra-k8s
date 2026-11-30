@@ -22,13 +22,13 @@ spec:
     defaultPodOptions:
       hostNetwork: true
       dnsPolicy: ClusterFirstWithHostNet
-      securityContext:
-        runAsUser: 0
-        runAsGroup: 0
-        privileged: true
     controllers:
       kube-proxy:
         type: daemonset
+        securityContext:
+          runAsUser: 0
+          runAsGroup: 0
+          privileged: true
         containers:
           kube-proxy:
             image:
@@ -90,8 +90,6 @@ spec:
           metrics:
             port: 10249
             targetPort: 10249
-        selector:
-          app: kube-proxy
       kube-proxy-healthz:
         controller: kube-proxy
         type: ClusterIP
@@ -99,5 +97,3 @@ spec:
           healthz:
             port: 10256
             targetPort: 10256
-        selector:
-          app: kube-proxy
