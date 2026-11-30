@@ -35,6 +35,8 @@ spec:
               runAsUser: 0
               runAsGroup: 0
               privileged: true
+            command:
+              - "/usr/local/bin/kube-proxy"
             args:
               - "--proxy-mode=iptables"
               - "--cluster-cidr=10.42.0.0/16"
