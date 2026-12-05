@@ -94,7 +94,6 @@ spec:
           args:
             - --proxy-mode=iptables
             - --cluster-cidr=10.42.0.0/16
-            - --masquerade-all=true
             - --healthz-bind-address=0.0.0.0:20256
             - --metrics-bind-address=0.0.0.0:20249
             - --iptables-sync-period=30s
