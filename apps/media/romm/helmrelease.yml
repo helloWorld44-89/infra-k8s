@@ -22,7 +22,7 @@ spec:
               repository: rommapp/romm
               tag: 5.4.1
             env:
-              DB_HOST: romm-db
+              DB_HOST: romm-romm-db
               DB_NAME: romm
               DB_USER: romm-user
               HASHEOUS_API_ENABLED: "true"
