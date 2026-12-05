@@ -1,0 +1,91 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: romarr
+  namespace: media
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: app-template
+      version: "3.x"
+      sourceRef:
+        kind: HelmRepository
+        name: bjw-s
+        namespace: flux-system
+  values:
+    controllers:
+      romarr:
+        containers:
+          app:
+            image:
+              repository: ghcr.io/blizzhacker/romarr
+              tag: 1.21.5
+            env:
+              PUID: "1000"
+              PGID: "1000"
+              UMASK: "002"
+              TZ: America/Chicago
+            probes:
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: 6868
+                  initialDelaySeconds: 30
+                  periodSeconds: 30
+                  timeoutSeconds: 10
+                  failureThreshold: 5
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: 6868
+                  initialDelaySeconds: 10
+                  periodSeconds: 10
+            resources:
+              requests:
+                cpu: 100m
+                memory: 256Mi
+              limits:
+                cpu: 1000m
+                memory: 1Gi
+    service:
+      romarr:
+        controller: romarr
+        ports:
+          http:
+            port: 6868
+    ingress:
+      romarr:
+        className: traefik
+        hosts:
+          - host: romarr.conderhome.xyz
+            paths:
+              - path: /
+                pathType: Prefix
+                service:
+                  identifier: romarr
+                  port: http
+        tls:
+          - hosts:
+              - romarr.conderhome.xyz
+            secretName: wildcard-conderhome-xyz-tls
+    persistence:
+      config:
+        accessMode: ReadWriteOnce
+        storageClass: local-path
+        size: 1Gi
+        globalMounts:
+          - path: /config
+      roms:
+        existingClaim: roms-pvc
+        globalMounts:
+          - path: /roms
+            subPath: roms
+      downloads:
+        existingClaim: downloads-pvc
+        globalMounts:
+          - path: /downloads

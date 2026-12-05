@@ -80,4 +80,29 @@ spec:
   volumeName: immich-library-pv
   resources:
     requests:
-      storage: 1Ti
+      storage: 1Ti---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: roms-pvc
+  namespace: media
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: nfs
+  resources:
+    requests:
+      storage: 200Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: romm-assets-pvc
+  namespace: media
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: nfs
+  resources:
+    requests:
+      storage: 10Gi
