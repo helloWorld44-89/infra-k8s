@@ -90,7 +90,8 @@ metadata:
 spec:
   accessModes:
     - ReadWriteMany
-  storageClassName: nfs
+  storageClassName: ""
+  volumeName: roms-pv
   resources:
     requests:
       storage: 200Gi

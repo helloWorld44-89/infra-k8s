@@ -156,7 +156,7 @@ spec:
         advancedMounts:
           romm:
             app:
-              - path: /romm/library
+              - path: /romm/library/roms
       assets:
         existingClaim: romm-assets-pvc
         advancedMounts:
