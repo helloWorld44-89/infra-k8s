@@ -86,7 +86,6 @@ spec:
     persistence:
       config:
         accessMode: ReadWriteOnce
-        storageClass: local-path
         size: 1Gi
         globalMounts:
           - path: /config
