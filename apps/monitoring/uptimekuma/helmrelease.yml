@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: louislam/uptime-kuma
-              tag: "2"
+              tag: "2.5.13"
             resources:
               requests:
                 cpu: 20m
