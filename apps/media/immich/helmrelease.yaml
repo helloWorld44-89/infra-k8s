@@ -5,6 +5,7 @@ metadata:
   namespace: media
 spec:
   interval: 1h
+  timeout: 20m
   chart:
     spec:
       chart: immich
@@ -19,7 +20,7 @@ spec:
         containers:
           main:
             image:
-              tag: v3.4.1
+              tag: v4.0.0
             env:
               DB_HOSTNAME: shared-postgres-rw.databases.svc.cluster.local
               DB_PORT: "5432"
