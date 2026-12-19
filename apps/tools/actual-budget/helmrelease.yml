@@ -21,6 +21,7 @@ spec:
             image:
               repository: docker.io/actualbudget/actual-server
               tag: latest
+              pullPolicy: Always
             env:
               ACTUAL_UPLOAD_FILE_SYNC_SIZE_LIMIT_MB: "20"
               NODE_ENV: "production"

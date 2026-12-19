@@ -21,6 +21,7 @@ spec:
             image:
               repository: ghcr.io/open-webui/open-webui
               tag: main
+              pullPolicy: Always
             env:
               OLLAMA_BASE_URL: "http://192.168.5.26:11434"
               SCARF_NO_ANALYTICS: "true"

@@ -21,6 +21,7 @@ spec:
             image:
               repository: ghcr.io/helloworld44-89/homelab-docs
               tag: latest
+              pullPolicy: Always
             probes:
               liveness:
                 enabled: true
