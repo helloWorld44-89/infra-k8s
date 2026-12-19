@@ -8,8 +8,10 @@ OpusMaxim is a Flask-based personal portfolio / project showcase application wit
 
 | Component | Technology | Purpose |
 |---|---|---|
-| `opusmaxim` | Python/Flask (ghcr.io/helloworld44-89/opusmaxim:latest) | Web application |
-| `opusmaxim-data` | SQLite (local-path PVC) | Database + avatar uploads |
+| `app` container | Gunicorn/Flask (ghcr.io/helloworld44-89/opusmaxim:latest = `main` branch) | Web app; runs `flask init-db` migrations on start |
+| `scheduler` container | Same image, `flask scheduler` (`RUN_MIGRATIONS=0`) | Generates upcoming tasks, marks missed, purges old; every 3600s. Replaces in-container cron. Same pod as `app` (shares the RWO instance PVC) |
+| `opusmaxim-instance` | SQLite (local-path PVC) | Database |
+| `opusmaxim-avatars` | local-path PVC | Avatar uploads (PNG, drawn client-side) |
 
 ## Data Flow
 
@@ -23,7 +25,9 @@ Traefik Ingress
 OpusMaxim (port 5000)
     │
     ├──▶ SQLite (/app/instance/opus.db)
-    └──▶ Avatars (/app/instance/avatars/)
+    └──▶ Avatars (/app/todolist/static/avatars/)
+
+scheduler ──▶ SQLite (same pod, same PVC)
 ```
 
 ## Network
@@ -36,13 +40,16 @@ OpusMaxim (port 5000)
 
 | PVC | Size | Mount | Contents |
 |---|---|---|---|
-| opusmaxim-data | 1Gi | /app/instance | `opus.db` (SQLite), `avatars/` |
+| opusmaxim-instance | 1Gi | /app/instance (app + scheduler) | `opus.db` (SQLite) |
+| opusmaxim-avatars | 1Gi | /app/todolist/static/avatars (app) | Avatar PNGs |
 
 ## Security
 
 - **Auth**: Flask-Login sessions (Secure, HttpOnly, SameSite=Lax)
 - **CSRF**: Flask-WTF
 - **Passwords**: bcrypt
+- **Cookies**: `SESSION_COOKIE_SECURE=1` (HTTPS only)
+- **API CORS**: `API_CORS_ORIGINS` (currently `https://homepage.conderhome.xyz`); API tokens for dashboards via `/api/v1`
 - **Secrets**: `SECRET_KEY` from k8s Secret `opusmaxim-secrets`
 
 ## Resources
