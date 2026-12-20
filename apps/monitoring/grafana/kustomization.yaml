@@ -35,3 +35,7 @@ configMapGenerator:
     namespace: monitoring
     files:
       - alert-ops.json=dashboards/alert-ops.json
+  - name: k3s-nodes-dashboard
+    namespace: monitoring
+    files:
+      - k3s-nodes.json=dashboards/k3s-nodes.json
