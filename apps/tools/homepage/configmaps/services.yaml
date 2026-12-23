@@ -14,7 +14,7 @@ data:
     - Media:
         - Plex:
             icon: plex.png
-            href: https://plex.conderhome.xyz
+            href: http://192.168.5.26:32400/web
             ping: http://192.168.5.26:32400
             widget:
               type: plex
@@ -23,7 +23,7 @@ data:
               fields: ["streams", "movies", "tv"] #optional
         - TrueNAS:
             icon: truenas
-            href: https://nas.conderhome.xyz/
+            href: https://192.168.5.18/
             description: Data Storage
             ping: https://192.168.5.18/
             widget:
@@ -35,7 +35,8 @@ data:
               nastype: scale
         - ReadMeABook:
             icon: readarr.png
-            href: http://readmeabook.conderhome.xyz
+            href: https://audiobook.conderhome.xyz
+            ping: https://audiobook.conderhome.xyz
         - Radarr:
             icon: radarr.png
             href: https://radarr.conderhome.xyz
@@ -163,17 +164,37 @@ data:
               url: https://immich.conderhome.xyz
               key: tDgxMC9n4rN3aOO6KXFliVLKUgvKKzU6q4cx8TnU
               version: 2 # optional, default is 1
+        - Romm:
+            icon: romm.png
+            href: https://romm.conderhome.xyz
+            ping: https://romm.conderhome.xyz
+        - Romarr:
+            icon: sonarr.png
+            href: https://romarr.conderhome.xyz
+            ping: https://romarr.conderhome.xyz
+        - AudioFile:
+            icon: audiobookshelf.png
+            href: https://audiofile.conderhome.xyz
+            ping: https://audiofile.conderhome.xyz
+        - Open WebUI:
+            icon: open-webui.png
+            href: https://ai.conderhome.xyz
+            ping: https://ai.conderhome.xyz
+        - OpusMaxim:
+            icon: mdi-checkbox-marked-circle-outline
+            href: https://opusmaxim.conderhome.xyz
+            ping: https://opusmaxim.conderhome.xyz
         - NexusTale:
             href: https://nexustale.conderhome.xyz
             ping: https://nexustale.conderhome.xyz
     - Infrastructure:
         - Proxmox:
             icon: proxmox.png
-            href: https://thunder.conderhome.xyz
+            href: https://192.168.5.10:8006
             ping: https://192.168.5.10:8006
             widget:
               type: proxmox
-              url: https://thunder.conderhome.xyz
+              url: https://192.168.5.10:8006
               username: API@pam!homepage
               password: 41d176d1-bd7f-4c1f-aa79-32cf45936af7
               #node: pve-1 # optional
