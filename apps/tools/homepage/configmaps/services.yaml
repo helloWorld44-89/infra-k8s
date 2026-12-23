@@ -122,19 +122,20 @@ data:
               site: Omada.conderhome.xyz
         - Guest Network:
             icon: guest.png
-            href: https://guest.conderhome.xyz
+            href: https://keyshift.conderhome.xyz/
         - KeyShift:
             icon: keyshift.png
-            href: https://keyshift.conderhome.xyz
+            href: https://keyshift.conderhome.xyz/admin
             ping: https://keyshift.conderhome.xyz
         - Playmat:
             icon: https://raw.githubusercontent.com/arcanite24/playmat/master/brand/playmat-mark.svg
             href: https://playmat.conderhome.xyz
             ping: https://playmat.conderhome.xyz
     - Services:
-        - Termix:
-            icon: termix.png
-            href: https://termix.conderhome.xyz
+        - Uptime Kuma:
+            icon: uptime-kuma.png
+            href: https://kuma.conderhome.xyz
+            ping: https://kuma.conderhome.xyz
         - Wireguard:
             icon: wireguard.png
             href: http://192.168.5.65:51821
